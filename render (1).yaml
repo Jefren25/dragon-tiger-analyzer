@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: dragon-tiger-telegram-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: AUTHORIZED_FEED_URL
+        sync: false
+      - key: AUTHORIZED_FEED_API_KEY
+        sync: false
+      - key: FEED_INTERVAL_SECONDS
+        value: "30"
+      - key: MAX_HISTORY
+        value: "500"
